@@ -1,0 +1,823 @@
+{
+  "info": {
+    "_postman_id": "b5a4e70d-3f8d-49ca-a5d7-0a39f1f0e5fb",
+    "name": "spring-mvc-demo API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for VS Code Postman extension"
+  },
+  "item": [
+    {
+      "name": "Department",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Computer Science\",\n  \"building\": \"Main Building\",\n  \"establishedYear\": 1995,\n  \"active\": true,\n  \"instructorIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            },
+            "description": "Create a department"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Department by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{departmentId}}"]
+            },
+            "description": "Get department by ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Instructor",
+      "item": [
+        {
+          "name": "Create Instructor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dr. Jane Doe\",\n  \"email\": \"jane.doe@uni.hu\",\n  \"experienceYears\": 8,\n  \"salary\": 950000,\n  \"departmentId\": 1,\n  \"courseIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/instructors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "instructors"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PRG101\",\n  \"title\": \"Programming Basics\",\n  \"credit\": 4,\n  \"maxStudents\": 50,\n  \"instructorId\": 1,\n  \"studentIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"neptunCode\": \"ABC123\",\n  \"fullName\": \"Teszt Elek\",\n  \"semester\": 2,\n  \"gpa\": 4.2,\n  \"scholarship\": true,\n  \"courseIds\": [1]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Scenario - Capacity and Exceptions",
+      "item": [
+        {
+          "name": "01 Create Department (Scenario)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('scenarioDepartmentId', responseBodyJson.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Scenario Department\",\n  \"building\": \"Test Wing\",\n  \"establishedYear\": 2001,\n  \"active\": true,\n  \"instructorIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Create Instructor (Scenario)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('scenarioInstructorId', responseBodyJson.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dr. Scenario Teacher\",\n  \"email\": \"scenario.teacher@uni.hu\",\n  \"experienceYears\": 11,\n  \"salary\": 980000,\n  \"departmentId\": {{scenarioDepartmentId}},\n  \"courseIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/instructors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "instructors"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Create Course limit=2 (Scenario)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('scenarioCourseId', responseBodyJson.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SCN201\",\n  \"title\": \"Scenario Course\",\n  \"credit\": 3,\n  \"maxStudents\": 2,\n  \"instructorId\": {{scenarioInstructorId}},\n  \"studentIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Create Student 1 and enroll",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('scenarioStudent1Id', responseBodyJson.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"neptunCode\": \"AAA111\",\n  \"fullName\": \"Scenario Student One\",\n  \"semester\": 2,\n  \"gpa\": 4.1,\n  \"scholarship\": true,\n  \"courseIds\": [{{scenarioCourseId}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Create Student 2 and enroll",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('scenarioStudent2Id', responseBodyJson.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"neptunCode\": \"BBB222\",\n  \"fullName\": \"Scenario Student Two\",\n  \"semester\": 3,\n  \"gpa\": 3.9,\n  \"scholarship\": false,\n  \"courseIds\": [{{scenarioCourseId}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Negative - lower course limit below enrolled",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.eql('Number of students cannot exceed maxStudents');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SCN201\",\n  \"title\": \"Scenario Course\",\n  \"credit\": 3,\n  \"maxStudents\": 1,\n  \"instructorId\": {{scenarioInstructorId}},\n  \"studentIds\": [{{scenarioStudent1Id}}, {{scenarioStudent2Id}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{scenarioCourseId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "{{scenarioCourseId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Negative - enroll third student to full course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.include('Course is full for id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"neptunCode\": \"CCC333\",\n  \"fullName\": \"Scenario Student Three\",\n  \"semester\": 1,\n  \"gpa\": 4.5,\n  \"scholarship\": false,\n  \"courseIds\": [{{scenarioCourseId}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Negative - invalid student payload",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.eql('Validation failed');",
+                  "  pm.expect(responseBodyJson.fieldErrors).to.have.property('neptunCode');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"neptunCode\": \"abc12\",\n  \"fullName\": \"\",\n  \"semester\": 0,\n  \"gpa\": 7.2,\n  \"scholarship\": true,\n  \"courseIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Negative - get missing course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.include('Course not found with id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "999999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Negative - delete department with assigned instructor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.eql('Department cannot be deleted while instructors are assigned');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{scenarioDepartmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{scenarioDepartmentId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Delete student 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/{{scenarioStudent2Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "{{scenarioStudent2Id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Update course limit to 1 (now valid)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.maxStudents).to.eql(1);",
+                  "  pm.expect(responseBodyJson.studentIds).to.have.lengthOf(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SCN201\",\n  \"title\": \"Scenario Course\",\n  \"credit\": 3,\n  \"maxStudents\": 1,\n  \"instructorId\": {{scenarioInstructorId}},\n  \"studentIds\": [{{scenarioStudent1Id}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{scenarioCourseId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "{{scenarioCourseId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Delete course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{scenarioCourseId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "{{scenarioCourseId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 Negative - delete missing student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "  const responseBodyJson = pm.response.json();",
+                  "  pm.expect(responseBodyJson.error).to.include('Student not found with id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "999999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 Delete student 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/{{scenarioStudent1Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "{{scenarioStudent1Id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Delete instructor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/instructors/{{scenarioInstructorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "instructors", "{{scenarioInstructorId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Delete department",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{scenarioDepartmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{scenarioDepartmentId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "instructorId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "scenarioDepartmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scenarioInstructorId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scenarioCourseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scenarioStudent1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scenarioStudent2Id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": []
+}
